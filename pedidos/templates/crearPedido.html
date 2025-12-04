@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Crear pedido{% endblock %}
+
+{% block content %}
+<h1>Crear pedido</h1>
+
+<p>Este formulario llama al endpoint /orders de nuestro propio microservicio,
+   que a su vez validará con seguridad e inventario.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Token (por ahora el que guardamos en sesión):</label><br>
+    <input type="text" name="token" value="{{ token }}" /><br><br>
+
+    <h3>Items</h3>
+    <p>Por ahora pondremos dos líneas fijas para probar.</p>
+
+    <label>Producto 1 (product_id):</label><br>
+    <input type="text" name="product1_id" value="P001" /><br>
+    <label>Cantidad 1:</label><br>
+    <input type="number" name="product1_qty" value="1" /><br><br>
+
+    <label>Producto 2 (product_id):</label><br>
+    <input type="text" name="product2_id" value="P002" /><br>
+    <label>Cantidad 2:</label><br>
+    <input type="number" name="product2_qty" value="1" /><br><br>
+
+    <button class="btn btn-success" type="submit">Crear pedido</button>
+</form>
+
+{% if mensaje_ok %}
+<div class="msg msg-ok">
+    {{ mensaje_ok }}
+</div>
+{% endif %}
+
+{% if mensaje_error %}
+<div class="msg msg-error">
+    {{ mensaje_error }}
+</div>
+{% endif %}
+{% endblock %}

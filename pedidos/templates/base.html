@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Sistema de pedidos{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        header { background: #222; color: #fff; padding: 10px 20px; }
+        nav a { color: #fff; margin-right: 10px; text-decoration: none; }
+        main { padding: 20px; }
+        .btn { padding: 5px 10px; background: #007bff; color: #fff; border: none; cursor: pointer; }
+        .btn-danger { background: #dc3545; }
+        .btn-success { background: #28a745; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 5px; text-align: left; }
+        .msg { padding: 8px; margin-bottom: 10px; border-radius: 4px; }
+        .msg-ok { background: #d4edda; }
+        .msg-error { background: #f8d7da; }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'crear_pedido_page' %}">Crear pedido</a>
+        <a href="{% url 'listar_pedidos_page' %}">Ver pedidos</a>
+        <a href="{% url 'listar_items_page' %}">Ver items</a>
+        <a href="{% url 'listar_usuarios_page' %}">Ver usuarios</a>
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

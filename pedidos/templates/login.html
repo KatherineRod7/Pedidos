@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h1>Login</h1>
+
+<p>De momento este login es de prueba. Más adelante lo reemplazamos por Auth0.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Usuario (email):</label><br>
+    <input type="email" name="email" required /><br><br>
+
+    <label>Token (simulado):</label><br>
+    <input type="text" name="token" value="abc.def.ghi" /><br><br>
+
+    <button class="btn" type="submit">Entrar</button>
+</form>
+
+{% if mensaje %}
+<div class="msg msg-ok">
+    {{ mensaje }}
+</div>
+{% endif %}
+{% endblock %}

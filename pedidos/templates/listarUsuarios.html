@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<h1>Usuarios</h1>
+
+{% if error %}
+<div class="msg msg-error">{{ error }}</div>
+{% endif %}
+
+{% if usuarios %}
+<table>
+    <thead>
+    <tr>
+        <th>id</th>
+        <th>email</th>
+        <th>rol</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for u in usuarios %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.rol }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay usuarios (o aún no conectaste el microservicio de seguridad para listarlos).</p>
+{% endif %}
+{% endblock %}

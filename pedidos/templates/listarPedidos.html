@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de pedidos{% endblock %}
+
+{% block content %}
+<h1>Pedidos</h1>
+
+{% if pedidos %}
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for p in pedidos %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.estado }}</td>
+            <td>
+                {% if p.estado != "COMPLETADO" %}
+                <form method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="pedido_id" value="{{ p.id }}" />
+                    <button class="btn btn-success" type="submit">Marcar completado</button>
+                </form>
+                {% else %}
+                (Ya completado)
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay pedidos aún.</p>
+{% endif %}
+
+{% if mensaje_ok %}
+<div class="msg msg-ok">
+    {{ mensaje_ok }}
+</div>
+{% endif %}
+{% endblock %}

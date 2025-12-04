@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Items / Productos{% endblock %}
+
+{% block content %}
+<h1>Items / Productos</h1>
+
+{% if error %}
+<div class="msg msg-error">{{ error }}</div>
+{% endif %}
+
+{% if items %}
+<table>
+    <thead>
+    <tr>
+        <th>product_id</th>
+        <th>nombre</th>
+        <th>stock</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+        <tr>
+            <td>{{ item.product_id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.stock }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No se recibieron productos.</p>
+{% endif %}
+{% endblock %}
